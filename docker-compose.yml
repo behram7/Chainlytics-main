@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  chainlytics:
+    build: .
+    container_name: chainlytics
+    ports:
+      - "5000:5000"
+    environment:
+      - GROQ_API_KEY=your_groq_api_key_here # <-- Replace with your actual key or use env_file below
+    # Uncomment the next line to use a .env file for secrets
+    # env_file:
+    #   - .env
+    working_dir: /app
+    restart: unless-stopped
